@@ -19,8 +19,8 @@ No persistent volume or account token is required by the application.
 
 Static hosting alone cannot execute the solver. For either demo, enforce
 edge rate limits, request timeouts and access control before opening traffic.
-The API has no user authentication. The wrapper limits POST sizes and the
-server limits concurrency, but repeated solves can exhaust CPU or memory.
+The API has no user authentication. See [production limits](../SECURITY.md)
+for the single-worker quota. Repeated solves can still exhaust shared capacity.
 Use one worker to share the bounded in-process cache. Restrict access to
 trusted users until load tests and dependency reviews are complete.
 Never expose the Vite development server. Roll back by redeploying a previously

@@ -17,7 +17,7 @@ study_lock = Lock()
 
 class Settings(BaseModel):
     """Bounds keep interactive experiments tractable on a local workstation."""
-    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True, allow_inf_nan=False)
     budget: float = Field(ge=0, le=10000)
     days: int = Field(ge=1, le=90)
     demand: int = Field(ge=1, le=50)

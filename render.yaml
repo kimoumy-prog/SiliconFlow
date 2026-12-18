@@ -3,5 +3,5 @@ services:
     name: siliconflow
     runtime: docker
     plan: free
-    autoDeploy: false
+    autoDeployTrigger: "off"
     healthCheckPath: /api/config
