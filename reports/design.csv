@@ -1,0 +1,13 @@
+scenario,station,machines,time,capital,daily_cost,nominal,required_load,coverage,constraint,effective
+Baseline,Wafer Fabrication,3,4.0,180,6,18.0,1.1111111111111112,0.9,False,17.220956719817767
+Baseline,Wafer Bumping,2,3.0,120,4,16.0,1.25,0.8,True,15.307517084282459
+Baseline,Wafer Probing,2,2.0,90,3,24.0,0.8333333333333334,1.2,False,22.96127562642369
+Baseline,Dicing & Assembly,3,2.5,110,4,28.8,0.6944444444444444,1.44,False,27.553530751708426
+Baseline,Packaging,2,3.0,100,3,16.0,1.25,0.8,True,15.307517084282459
+Baseline,Final Testing,2,2.0,80,2,24.0,0.8333333333333334,1.2,False,22.96127562642369
+Optimized,Wafer Fabrication,4,4.0,180,6,24.0,0.8333333333333334,1.2,True,22.96127562642369
+Optimized,Wafer Bumping,3,3.0,120,4,24.0,0.8333333333333334,1.2,True,22.96127562642369
+Optimized,Wafer Probing,2,2.0,90,3,24.0,0.8333333333333334,1.2,True,22.96127562642369
+Optimized,Dicing & Assembly,3,2.5,110,4,28.8,0.6944444444444444,1.44,False,27.553530751708426
+Optimized,Packaging,3,3.0,100,3,24.0,0.8333333333333334,1.2,True,22.96127562642369
+Optimized,Final Testing,2,2.0,80,2,24.0,0.8333333333333334,1.2,True,22.96127562642369

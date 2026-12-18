@@ -1,0 +1,20 @@
+demand: 20
+hours: 24
+days: 30
+seed: 42
+replications: 12
+cv: 0.15
+mtbf: 120
+repair: 4
+pm_interval: 168
+pm_duration: 2
+yield_rate: 0.97
+budget: 500
+max_add: 5
+stations:
+  - {name: Wafer Fabrication, machines: 3, time: 4, capital: 180, daily_cost: 6}
+  - {name: Wafer Bumping, machines: 2, time: 3, capital: 120, daily_cost: 4}
+  - {name: Wafer Probing, machines: 2, time: 2, capital: 90, daily_cost: 3}
+  - {name: Dicing & Assembly, machines: 3, time: 2.5, capital: 110, daily_cost: 4}
+  - {name: Packaging, machines: 2, time: 3, capital: 100, daily_cost: 3}
+  - {name: Final Testing, machines: 2, time: 2, capital: 80, daily_cost: 2}

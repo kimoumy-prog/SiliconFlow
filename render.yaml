@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: siliconflow
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /api/config

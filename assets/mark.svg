@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SiliconFlow">
+<rect width="64" height="64" rx="16" fill="#10384c"/>
+<path d="M48 12H23L12 23v8h28l-8 8H15" stroke="#56e5c3" fill="none" stroke-width="5" stroke-linejoin="round"/>
+<path d="M16 52h25l11-11V30H43M49 21H29" stroke="#f4fcff" stroke-width="5" fill="none"/>
+<circle cx="51" cy="12" r="4" fill="#56e5c3"/><circle cx="13" cy="52" r="4" fill="white"/>
+</svg>
