@@ -2,6 +2,9 @@
 
 # SiliconFlow 2.0.0
 
+[![Regression tests](https://github.com/kimoumy-prog/SiliconFlow/actions/workflows/test.yml/badge.svg)](https://github.com/kimoumy-prog/SiliconFlow/actions/workflows/test.yml)
+[Release v2.0.0](https://github.com/kimoumy-prog/SiliconFlow/releases/tag/v2.0.0) · [Apache License 2.0](LICENSE) · [Maintainer](https://github.com/kimoumy-prog)
+
 ![Cinematic wafer introduction](docs/web/landing.png)
 
 **Which machines should a factory add with a limited capital budget?**
@@ -56,6 +59,9 @@ http://127.0.0.1:5173 and starts FastAPI on port 8000. Keep the terminal open.
 Press Ctrl+C to stop. Use http://127.0.0.1:5173/#control to bypass the intro.
 
 For a fresh checkout use Python 3.12.10 and Node.js 22.19.0 with npm.
+
+Clone the repository with `git clone https://github.com/kimoumy-prog/SiliconFlow.git`
+and open PowerShell in the resulting `SiliconFlow` directory.
 
 ```powershell
 python -m venv .venv

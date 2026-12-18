@@ -1,10 +1,15 @@
 # Project progress
 
+## 2026-12-18 · Official v2.0.0 release
+
+The approved upstream is [kimoumy-prog/SiliconFlow](https://github.com/kimoumy-prog/SiliconFlow).
+The project is licensed under [Apache 2.0](LICENSE). Hosting is separate from the source release.
+
 ## 2026-12-17 · Final prepublication security review
 
 - Supersedes the earlier protobuf exception. Verified the corrected dependency pair, 30 Python tests, both replay checks, production guards, clean frontend build and dependency checks.
 - One local Windows TestClient run with 20 daily releases and 12 pairs measured 1.24 seconds for 30 days and 2.15 seconds for 50 days. Cached study replays took 0.08 and 0.17 seconds. Peak working set was 174.625 MiB across the process including a separate reference comparison. This is not a Render capacity guarantee.
-- The history scan covered Git objects, paths, author metadata and image previews. Public account attribution uses GitHub noreply. No license granted. Hosted CI, Linux container execution and public deployment remain pending.
+- The history scan covered Git objects, paths, author metadata and image previews. Public account attribution uses GitHub noreply. License selection and hosted checks followed this local review.
 
 ## 2026-12-17 · v2.0.0 local release
 

@@ -1,8 +1,8 @@
 # Changelog
 
-## v2.0.0 · 2026-12-17
+## v2.0.0 · 2026-12-18
 
-First public release candidate. Publication is pending approval.
+First public release of [SiliconFlow](https://github.com/kimoumy-prog/SiliconFlow), licensed under Apache 2.0.
 
 - Explore the synthetic semiconductor line in React with cinematic and lightweight modes, machine inspection, event replay and a guided presentation.
 - Compare capital plans and export paired simulation evidence through FastAPI. The Streamlit dashboard remains available.
