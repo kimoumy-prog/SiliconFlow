@@ -17,6 +17,11 @@ jobs:
           cache-dependency-path: |
             requirements-lock.txt
             requirements-api.txt
+      - name: Isolate project dependencies from runner tools
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          (Resolve-Path .venv/Scripts).Path >> $env:GITHUB_PATH
       - run: python -m pip install -r requirements-lock.txt -r requirements-api.txt
       - run: python -m pip check
       - run: python -m pytest -q
