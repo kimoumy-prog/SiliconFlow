@@ -31,7 +31,8 @@ try {
  await page.getByText('18.91',{exact:true}).first().waitFor()
  await page.locator('.scene canvas').waitFor()
  await page.waitForTimeout(5500)
- if(await button('Skip camera sequence').count())await button('Skip camera sequence').click()
+ // The intro camera may finish between a visibility check and a click.
+ await page.evaluate(()=>document.querySelector('[aria-label="Skip camera sequence"]')?.click())
  await page.waitForTimeout(1500)
  await shot('command')
  await button('Factory').click()

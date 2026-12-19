@@ -1,5 +1,26 @@
 # Hosting SiliconFlow
 
+## GitHub Pages
+
+The [standalone demo](https://kimoumy-prog.github.io/SiliconFlow/) is published
+from main by the Standalone demo workflow. The build uses Node 22 and Python
+3.12. With the locked dependencies installed, reproduce it from the repository
+root in a separate checkout using the following commands.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build -- --mode pages --base /SiliconFlow/
+python export_demo.py
+```
+
+Serve frontend/dist at /SiliconFlow/. Only the generated bundle and recorded
+JSON are published. For the public browser check, run
+`node smoke.mjs https://kimoumy-prog.github.io/SiliconFlow/` from frontend
+with Microsoft Edge installed. Run the normal frontend build again before
+using that checkout for the full production API.
+
+## Full application with a Python backend
+
 Serve React and FastAPI on one origin. The production process serves only the
 Vite distribution and API routes. The Streamlit workspace remains local.
 

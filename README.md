@@ -2,6 +2,8 @@
 
 # SiliconFlow 2.0.0
 
+**[Launch the live 3D demo](https://kimoumy-prog.github.io/SiliconFlow/)** · [Skip the introduction](https://kimoumy-prog.github.io/SiliconFlow/#control)
+
 [![Regression tests](https://github.com/kimoumy-prog/SiliconFlow/actions/workflows/test.yml/badge.svg)](https://github.com/kimoumy-prog/SiliconFlow/actions/workflows/test.yml)
 [Release v2.0.0](https://github.com/kimoumy-prog/SiliconFlow/releases/tag/v2.0.0) · [Apache License 2.0](LICENSE) · [Maintainer](https://github.com/kimoumy-prog)
 
@@ -50,6 +52,22 @@ flowchart LR
 The React control center and the Streamlit application share the audited
 Python simulation and investment model. All manufacturing inputs are synthetic.
 No hosted services or API keys are required.
+
+## Explore the standalone demo
+
+GitHub Pages serves the cinematic introduction, interactive 3D factory,
+presentation mode, timeline and downloadable study without a running API.
+Select **Baseline** or **Optimized** and switch among 12 paired replications
+to inspect the recorded machine states and interruptions.
+
+The [Pages workflow](.github/workflows/pages.yml) runs the Python model at
+build time. It compares the reference tables with the published CSVs and
+checks all 24 event traces against their good output and closing inventory.
+The demo uses synthetic inputs, a 30-day horizon, seed 42 and a 500 CU ceiling.
+
+**Run locally** to change inputs, simulate new seeds, solve another investment
+budget or use Streamlit. These operations require Python. The hosted demo
+does not submit simulation requests to a remote server.
 
 ## Launch the control center on Windows
 
