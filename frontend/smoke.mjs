@@ -5,17 +5,23 @@ const browser=await chromium.launch({channel:'msedge',headless:true,args:['--ena
 try {
  const page=await browser.newPage({viewport:{width:1500,height:960}})
  const errors=[]
+ const demo=process.argv[2]?.startsWith('https://')
+ if(demo){
+  page.on('request',r=>{if(new URL(r.url()).pathname.includes('/api/'))errors.push(r.url())})
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+ }
  page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)})
  page.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(0,400))})
  page.setDefaultTimeout(90000)
- await mkdir('../docs/web',{recursive:true})
+ const captures=demo?'../.cache/pages-smoke':'../docs/web'
+ await mkdir(captures,{recursive:true})
  const shot=async name=>{
   await page.waitForTimeout(1200)
-  await page.screenshot({path:'../docs/web/'+name+'.png',fullPage:true,timeout:60000})
+  await page.screenshot({path:captures+'/'+name+'.png',fullPage:true,timeout:60000})
   console.log(name)
  }
  const button=name=>page.getByRole('button',{name,exact:true})
- await page.goto('http://127.0.0.1:'+(process.argv[2]||5173),{timeout:90000})
+ await page.goto(demo?process.argv[2]:'http://127.0.0.1:'+(process.argv[2]||5173),{timeout:90000})
  await page.getByRole('heading',{name:'SILICONFLOW'}).waitFor()
  await page.waitForTimeout(5600)
  await button('Pause intro').click()
@@ -60,9 +66,14 @@ try {
  await page.locator('.lane').first().waitFor()
  await shot('simulation')
  await button('Investment').click()
- await page.getByLabel('Capital ceiling',{exact:true}).fill('220')
- await button('Solve & simulate').click()
- await page.getByText('220 CU capital').waitFor()
+ if(demo){
+  await page.getByText('400 CU capital').waitFor()
+  assert.equal(await button('Solve & simulate').count(),0)
+ }else{
+  await page.getByLabel('Capital ceiling',{exact:true}).fill('220')
+  await button('Solve & simulate').click()
+  await page.getByText('220 CU capital').waitFor()
+ }
  await shot('investment')
  await button('Evidence').click()
  await page.getByText('Scope of evidence').waitFor()
@@ -85,10 +96,15 @@ try {
  await page.getByText('06 / Study summary').waitFor()
  await page.keyboard.press('Escape')
  await button('Lite').click()
- await button('Configure').click()
- await page.getByLabel('Operating days').fill('7')
- await button('Run study').click()
- await page.getByText('7 days',{exact:false}).first().waitFor()
+ if(demo){
+  await page.getByText('Precomputed demo',{exact:false}).waitFor()
+  assert.equal(await button('Configure').count(),0)
+ }else{
+  await button('Configure').click()
+  await page.getByLabel('Operating days').fill('7')
+  await button('Run study').click()
+  await page.getByText('7 days',{exact:false}).first().waitFor()
+ }
  await page.setViewportSize({width:390,height:844})
  await button('Command').click()
  await page.locator('.analytics summary').click()

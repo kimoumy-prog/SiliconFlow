@@ -93,7 +93,7 @@ export default function Replay({r,fleet,still,lite,timeline,command=false,arriva
  const snap=useMemo(()=>record&&frame(record.events,rows,time),[record,rows,time])
  const days=useMemo(()=>record&&series(record.events,r.config.days,r.config.hours),[r,record])
  const queueDays=useMemo(()=>record&&series(record.events,r.config.days,r.config.hours,idx),[r,record,idx])
- if(error)return <p role="alert">Replay unavailable. Check the API and reload.</p>
+ if(error)return <p role="alert">Replay unavailable. Reload to try again.</p>
  if(!snap||!days||!record)return <p role="status">Replaying the selected seed…</p>
  const focus=rows[idx]
  const controls=<section className="panel controls">

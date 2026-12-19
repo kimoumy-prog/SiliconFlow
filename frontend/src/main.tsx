@@ -8,7 +8,7 @@ import './style.css'
 import './cinema.css'
 import Show from './Show'
 import type {Quality} from './Optics'
-import {api,estimate,fleets,fmt,inputs,stations,type Config,type Study,type Fleet} from './data'
+import {standalone,api,estimate,fleets,fmt,inputs,stations,type Config,type Study,type Fleet} from './data'
 import Wafer from './Wafer'
 import Replay,{Graphics,Scene} from './Replay'
 import Trend from './Trend'
@@ -102,8 +102,8 @@ function Investment({r,lite,still,apply}:{r:Study;lite:boolean;still:boolean;app
  const data=useMemo(()=>[r.frontier.map(d=>d.budget),r.frontier.map(d=>d.expected_good)],[r])
  const ci=estimate(r,'throughput','Change')
  return <>
- <section className="panel between"><label>Capital ceiling · CU <input aria-label="Capital ceiling" type="number" min="0" max="10000" value={budget} onChange={e=>set(+e.target.value)}/></label>
- <button className="primary" disabled={budget<0||budget>10000} onClick={()=>apply({...inputs(r.config),budget})}>Solve &amp; simulate <ArrowRight/></button></section>
+ {standalone?<section className="panel"><b>Recorded investment plan · {r.config.budget} CU ceiling</b><p>Changing the budget and solving a new allocation require the local Python backend.</p></section>:<section className="panel between"><label>Capital ceiling · CU <input aria-label="Capital ceiling" type="number" min="0" max="10000" value={budget} onChange={e=>set(+e.target.value)}/></label>
+ <button className="primary" disabled={budget<0||budget>10000} onClick={()=>apply({...inputs(r.config),budget})}>Solve &amp; simulate <ArrowRight/></button></section>}
  <section className="panel"><h3>Effective capacity · lots per day</h3>
  {stations(r,'Optimized').map((s,i)=>{
   const b=stations(r,'Baseline')[i],max=Math.max(...r.design.map(d=>d.effective))
@@ -176,11 +176,12 @@ function App(){
  <select aria-label="Graphics quality" disabled={lite} value={quality} onChange={e=>qualitySet(e.target.value as Quality)}><option>Performance</option><option>Balanced</option><option>Cinematic Ultra</option></select>
  <button className="chip" aria-label="Reduced motion" aria-pressed={still} onClick={()=>freeze(!still)}>{still?<Play/>:<Pause/>} Motion</button>
  <button className="chip" aria-pressed={lite} onClick={()=>light(!lite)}><Layers/> Lite</button></div></header>
- <main className={'work '+(page===0?'command':'')}><div className="between"><div><small className="kicker"><i/>{loading?'Computing':failed?'Study error':'Study complete'} · Synthetic data</small>
+ <main className={'work '+(page===0?'command':'')}><div className="between"><div><small className="kicker"><i/>{loading?'Loading':failed?'Study error':standalone?'Precomputed demo':'Study complete'} · Synthetic data</small>
  <h1>{titles[page]}</h1></div>
  <div className="flex gap-3 flex-wrap">{page<=2&&<div className="switch">{fleets.map(f=><button key={f} aria-pressed={fleet===f} onClick={()=>choose(f)}>{f}</button>)}</div>}
- <button className="primary" disabled={!r||loading} onClick={()=>open(true)}><SlidersHorizontal/> Configure</button></div></div>
- {loading?<section className="panel" role="status"><p>Solving the allocation and running paired simulations…</p><progress/></section>:failed?<section role="alert" className="panel"><p>{failed} Check FastAPI on port 8000.</p><button className="primary" onClick={()=>again(retry+1)}>Retry</button> <button onClick={()=>{apply(undefined);again(retry+1)}}>Reset inputs</button></section>:r&&<>
+ {standalone?<a className="chip" href="https://github.com/kimoumy-prog/SiliconFlow#launch-the-control-center-on-windows" target="_blank" rel="noopener noreferrer">Run locally <ArrowRight/></a>:<button className="primary" disabled={!r||loading} onClick={()=>open(true)}><SlidersHorizontal/> Configure</button>}</div></div>
+ {loading?<section className="panel" role="status"><p>{standalone?'Loading the recorded study…':'Solving the allocation and running paired simulations…'}</p><progress/></section>:failed?<section role="alert" className="panel"><p>{failed} {!standalone&&'Check FastAPI on port 8000.'}</p><button className="primary" onClick={()=>again(retry+1)}>Retry</button> <button onClick={()=>{apply(undefined);again(retry+1)}}>Reset inputs</button></section>:r&&<>
+ {standalone&&<small>Explore recorded results. Custom settings, new simulations and optimization require the local Python backend.</small>}
  <div className="meta">{r.config.days} days <span>/</span> {r.config.demand} lots per day <span>/</span> {r.config.replications} paired runs <span>/</span> Seed {r.config.seed} <span>/</span> {r.config.budget} CU limit {page===0&&<strong>Optimized means vs baseline</strong>}</div>
  <motion.div key={page} className="stack" initial={{opacity:0,y:quiet?0:10}} animate={{opacity:1,y:0}} transition={{duration:.32}}>
  {page===0?<Command r={r} still={quiet} go={go} fleet={fleet} lite={lite} arrival={arrival}/>:page<3?<Replay key={fleet} r={r} fleet={fleet} timeline={page===2} still={quiet} lite={lite}/>:page===3?<Investment r={r} still={quiet} lite={lite} apply={apply}/>:<Evidence r={r}/>}

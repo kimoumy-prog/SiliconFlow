@@ -17,7 +17,18 @@ export function estimate(r:Study,k:string,f:Estimate['scenario']='Optimized'){
  return r.summary.find(e=>e.metric===k&&e.scenario===f)!
 }
 export const fmt=(n:number|null,d=2)=>n==null?'—':n.toFixed(d)
+export const standalone=import.meta.env?.MODE==='pages'
 export async function api<T>(route:string,body?:Config,signal?:AbortSignal):Promise<T>{
+ if(standalone){
+  const [resource,query]=route.split('?')
+  const args=new URLSearchParams(query)
+  const file=resource==='replay'
+   ? (args.get('optimized')==='true'?'Optimized':'Baseline')+'-'+Number(args.get('replication'))
+   : resource
+  const res=await fetch(import.meta.env.BASE_URL+'demo/'+file+'.json',{signal})
+  if(!res.ok)throw Error('Could not load the recorded study. Please retry.')
+  return res.json()
+ }
  const res=await fetch('/api/'+route,{signal,...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
  if(!res.ok)throw Error(res.status===422?'Review the input limits and run again.':'Cannot reach the study engine. Check the local FastAPI process.')
  return res.json()
